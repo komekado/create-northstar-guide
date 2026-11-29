@@ -1,0 +1,447 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>月面ミッション手順書</title>
+<!--
+  Design plan — Create: Northstar mission briefing (Japanese edition)
+  Layout: single-column mission brief; each phase is a numbered section with data tables.
+  Color tokens (single-dark, deliberate): deep-space navy ground, suit-white text, fuel-orange accent,
+  moon-silver / mars-rust reserved for stage marking only.
+  Type: Orbitron (Latin display / phase numerals) + Noto Sans JP (body), tabular-nums for tables.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0E1A;
+    --bg-raise: #131830;
+    --bg-inset: #0E1224;
+    --line: #262D52;
+    --line-soft: #1B2140;
+    --fg: #E9EDF9;
+    --fg-dim: #98A1C6;
+    --accent: #FF8A3D;
+    --accent-deep: #C25A1D;
+    --moon: #C9D4EA;
+    --mars: #D96C4F;
+    --warn: #FFC857;
+    --font-display: 'Orbitron', 'Noto Sans JP', sans-serif;
+    --font-body: 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-deep); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ── Hero ─────────────────────────────── */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+    padding-bottom: 3rem;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(233,237,249,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 8%, rgba(233,237,249,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 30%, rgba(201,212,234,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 14%, rgba(233,237,249,.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 38%, rgba(255,138,61,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 48%, rgba(233,237,249,.4) 50%, transparent 51%),
+      radial-gradient(120% 90% at 50% -10%, #1A2148 0%, var(--bg) 62%);
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  .hero h1 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    line-height: 1.25;
+    margin: 0 0 .9rem;
+    text-wrap: balance;
+  }
+  .hero .sub { color: var(--fg-dim); margin: 0 0 1.5rem; max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    font-size: 12px;
+    padding: .3rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-dim);
+    background: var(--bg-raise);
+  }
+  .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+
+  /* ── Phase sections ───────────────────── */
+  .phase { padding-block: 2.6rem; border-top: 1px solid var(--line-soft); }
+  .phase-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: .4rem; }
+  .phase-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .06em;
+  }
+  .phase h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .phase-goal { color: var(--fg-dim); margin: .2rem 0 1.4rem; font-size: 14px; }
+  .phase-goal strong { color: var(--moon); font-weight: 500; }
+
+  /* ── Tables ───────────────────────────── */
+  .scroll { overflow-x: auto; margin: 0 0 1.2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    min-width: 520px;
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--fg-dim);
+    border-bottom: 1px solid var(--line);
+    padding: .5rem .75rem .5rem 0;
+    white-space: nowrap;
+  }
+  td { padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 500; }
+  .t-key { color: var(--moon); font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+
+  /* ── Recipe cards ─────────────────────── */
+  .recipes { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+  .recipe { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: 1rem 1.15rem; }
+  .recipe h3 { margin: 0 0 .15rem; font-size: 1rem; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .1em;
+    padding: .1rem .55rem;
+    margin-bottom: .55rem;
+    border: 1px solid var(--line);
+    color: var(--moon);
+    border-radius: 999px;
+  }
+  .badge.opt { color: var(--fg-dim); }
+  .recipe .mat { font-size: 14px; margin: 0; }
+  .recipe .mat + .mat { margin-top: .35rem; }
+  .recipe .note { color: var(--fg-dim); font-size: 13px; margin: .5rem 0 0; }
+  .pattern {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: .12em;
+    line-height: 1.9;
+    background: var(--bg-inset);
+    border: 1px solid var(--line-soft);
+    padding: .6rem .9rem;
+    margin: .6rem 0 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .legend { color: var(--fg-dim); font-size: 13px; margin: .45rem 0 0; }
+
+  /* ── Callouts & checklists ────────────── */
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: var(--bg-raise);
+    padding: .8rem 1.1rem;
+    margin: 1.2rem 0;
+    font-size: 14px;
+  }
+  .callout.accent { border-left-color: var(--accent); }
+  .callout .co-label { color: var(--warn); font-weight: 700; font-size: 12px; letter-spacing: .15em; display: block; margin-bottom: .2rem; }
+  .callout.accent .co-label { color: var(--accent); }
+
+  ul.check { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+  ul.check li { padding-left: 1.7em; position: relative; margin-bottom: .55rem; }
+  ul.check li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* ── Base systems grid ────────────────── */
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .sys { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: 1.1rem 1.2rem; }
+  .sys h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--moon); }
+  .sys p { margin: 0; font-size: 14px; }
+  .sys p + p { margin-top: .5rem; }
+
+  /* ── Footer ───────────────────────────── */
+  footer { border-top: 1px solid var(--line-soft); padding-block: 2.2rem 3rem; color: var(--fg-dim); font-size: 13px; }
+  footer .src { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; }
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Create: Northstar 0.6.6 — Mission Briefing</p>
+    <h1>月面ミッション手順書</h1>
+    <p class="sub">地球の天文台から月の表面まで：観測・燃料・ロケット建造・発射・月面基地までの全工程を、必要な素材ごとにまとめた完全手順書。工程には順番があるので、01 → 06 の順に進めてください。</p>
+    <div class="chips">
+      <span class="chip">Minecraft 1.20.1 · Forge 47</span>
+      <span class="chip">要 Create 6 + GeckoLib</span>
+      <span class="chip warn">マルチプレイは公式未検証</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- PHASE 01 -->
+  <section class="phase" id="p1">
+    <div class="phase-head"><span class="phase-num">01</span><h2>天体観測 — 目的地のアンロック</h2></div>
+    <p class="phase-goal">一度も観測していない天体は目的地に設定できません。目標：<strong>月のスターマップ</strong> ×1。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>手順</th><th>操作</th><th>素材 / 条件</th></tr></thead>
+        <tbody>
+          <tr><td>望遠鏡を設置</td><td>屋外に設置。前方に数ブロックの空間が必要</td><td>アメジストの欠片 ×1、真鍮インゴット ×2、棒 ×3</td></tr>
+          <tr><td>天体を観測</td><td>右クリックで開き、ドラッグで夜空を走査、月をクリックでロック</td><td>快晴の夜空；紙 ×1 所持で「天文観測記録」を1枚出力</td></tr>
+          <tr><td>天文台テーブルを合成</td><td>観測記録を束ねる作業台</td><td>木のハーフブロック ×4（四隅）、紙 ×1（上中央）、鉄インゴット ×1（中央）、樹皮を剥いだ原木 ×1（下中央）</td></tr>
+          <tr><td>月のスターマップを合成</td><td>観測記録 3 枚を束ねて星図に</td><td>3 枚の観測座標の差（X・Y 各自の合計）が &gt; 30 必須 —— 同じ場所で連続 3 枚は不可</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="co-label">注意</span>
+      座標差が足りないと天文台テーブルは合成を拒否します。場所を変えて、夜をまたいで観測すれば OK。
+    </div>
+  </section>
+
+  <!-- PHASE 02 -->
+  <section class="phase" id="p2">
+    <div class="phase-head"><span class="phase-num">02</span><h2>燃料 — 最初の1バケット</h2></div>
+    <p class="phase-goal">目標：<strong>液状炭化水素</strong>（Tier 1）をロケットのタンク分だけ確保。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>燃料</th><th>tier</th><th>燃料値</th><th>入手方法</th></tr></thead>
+        <tbody>
+          <tr><td>液状炭化水素</td><td class="t-key">T1</td><td>+1</td><td>加熱したワーカベース（Basin + ブレイズバーナー加熱）に石炭 ×3 を圧縮 → 1,000mB 生成。バケツで汲み取り。初の月面飛行はこれで十分</td></tr>
+          <tr><td>水素ガス</td><td class="t-key">T2</td><td>+2</td><td>電気分解機で水を分解（上部給水・下部動力）。オレンジのポートから抽出</td></tr>
+          <tr><td>液体水素</td><td class="t-key">T3</td><td>+4</td><td>アイスボックスで水素を冷凍。温度調節器の Box モードで配方温度に調整</td></tr>
+          <tr><td>メタン</td><td class="t-key">T2</td><td>+2</td><td>現行バージョンでは入手不可</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PHASE 03 -->
+  <section class="phase" id="p3">
+    <div class="phase-head"><span class="phase-num">03</span><h2>ロケット建造</h2></div>
+    <p class="phase-goal">ロケットはクラフトで完成するアイテムではなく、Create の構造物（コントラプション）です。目標：<strong>人を密封して運べるロケット + フル装備の宇宙服</strong>。</p>
+
+    <div class="recipes">
+      <div class="recipe">
+        <h3>ジェットエンジン</h3>
+        <span class="badge">通常クラフト 3×3</span>
+        <p class="mat">鉄プレート ×7 ・ 流体タンク ×1（中央） ・ プロペラ ×1（最下段中央）</p>
+        <p class="note">必要数は出発地と目的地の重力・大気次第。地球 → 月なら Tier 1 装備で十分</p>
+      </div>
+      <div class="recipe">
+        <h3>ロケットステーション</h3>
+        <span class="badge">機械組立 5×5（メカニカルクラフター）</span>
+        <p class="mat">鉄プレート ×10 ・ 精密メカニズム ×2 ・ 回路 ×2 ・ 鉄製歯車 ×1 ・ 照準コンピュータ ×1 ・ 軸 ×1</p>
+        <p class="pattern">_TTT_
+TFPFT
+TCLCT
+TFPFT
+_TST_</p>
+        <p class="legend">T＝鉄プレート ・ F＝精密メカニズム ・ P＝回路 ・ C＝鉄製歯車 ・ L＝照準コンピュータ ・ S＝軸</p>
+        <p class="note">スターマップを入れて目的地を設定、組み立て／解体もここで行う</p>
+      </div>
+      <div class="recipe">
+        <h3>ロケット制御盤</h3>
+        <span class="badge">通常クラフト 3×3</span>
+        <p class="mat">レバー ×2 ・ 鉄プレート ×5 ・ 回路 ×1</p>
+        <p class="note">離陸と着陸減速の操作に使用</p>
+      </div>
+      <div class="recipe">
+        <h3>回路</h3>
+        <span class="badge">組立式（シーケンシャルアセンブリ）・ 5周</span>
+        <p class="mat">鉄プレート ×1 をベースに、1周ごとに：磨いたアメジスト → 銅インゴット → 金インゴット → 回路彫刻機で彫刻</p>
+        <p class="note">1 個につき：鉄プレート 1 ・ 磨いたアメジスト 5 ・ 銅インゴット 5 ・ 金インゴット 5。アメジストは紙やすりで研磨</p>
+      </div>
+      <div class="recipe">
+        <h3>鉄製歯車</h3>
+        <span class="badge">形状不定クラフト</span>
+        <p class="mat">Create の軸 ×1 ＋ 工業用鉄ブロック ×1</p>
+      </div>
+      <div class="recipe">
+        <h3>流体タンク / 座席 / 軸 / プロペラ / 精密メカニズム / 銅の背負いタンク</h3>
+        <span class="badge opt">Create 既成品</span>
+        <p class="mat">すべて Create 本編のレシピ。タンクに燃料を入れ、エンジンと接続しなくても機能します</p>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>断熱材（構造のどこに置いても有効）</th><th>tier</th><th>シールド値</th></tr></thead>
+        <tbody>
+          <tr><td>鉄ブロック</td><td class="t-key">T1</td><td>+3 —— 月面飛行レベル</td></tr>
+          <tr><td>火星鋼ブロック</td><td class="t-key">T2</td><td>+8</td></tr>
+          <tr><td>タングステンブロック</td><td class="t-key">T3</td><td>+20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout accent">
+      <span class="co-label">組み立ての3条件</span>
+      ① コックピットが完全に密閉されている（人が閉じた空間に座っている） ② 全構造をスーパーグルーで一体化 ③ 全コンポーネントを配置済み。3 つ揃わないと点火できません。
+    </div>
+
+    <div class="callout">
+      <span class="co-label">発射台について</span>
+      Launch Pad ブロックは存在しますが、現行バージョンにはレシピがなく、発射条件にも含まれていません（クリエイティブ専用・装飾扱い）。平地からでも発射可能です。
+    </div>
+
+    <h3 style="font-size:1.05rem; margin:1.6rem 0 .2rem">宇宙服（フル装備）</h3>
+    <div class="recipes">
+      <div class="recipe">
+        <h3>鉄の宇宙服ヘルメット</h3>
+        <span class="badge">通常クラフト</span>
+        <p class="mat">鉄プレート ×3 ・ 着色ガラス ×5 ・ 鉄のヘルメット ×1（中央）</p>
+      </div>
+      <div class="recipe">
+        <h3>鉄の宇宙服チェストピース</h3>
+        <span class="badge">通常クラフト</span>
+        <p class="mat">鉄プレート ×4 ・ 羊毛 ×3 ・ 銅の背負いタンク ×1（最上段中央） ・ 鉄のチェストプレート ×1（中央）</p>
+        <p class="note">酸素タンクはここ。酸素補給は酸素フィラーで行う</p>
+      </div>
+      <div class="recipe">
+        <h3>鉄の宇宙服レギング / ブーツ</h3>
+        <span class="badge">通常クラフト</span>
+        <p class="mat">それぞれ：鉄プレート ×4 ・ 羊毛 ×4 ・ 鉄のレギング（またはブーツ）×1（中央）</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.05rem; margin:1.6rem 0 .2rem">選配（省燃料・惑星間飛行用）</h3>
+    <div class="recipes">
+      <div class="recipe">
+        <h3>コンピュータラック + 照準コンピュータ</h3>
+        <span class="badge">ラック：通常クラフト ／ コンピュータ：組立式 3周</span>
+        <p class="mat">ラック：鉄インゴット ×2 ＋ 鉄プレート ×3 → 3 個製造</p>
+        <p class="mat">コンピュータ：鉄プレート ×1 をベースに、1周ごとに：回路 → 彫刻 → 精密メカニズム → 彫刻 → 磨いたダイヤ（紙やすりで研磨）</p>
+        <p class="note">1 台で回路 ×3 を消費。最大 160 台搭載で燃料消費 40% 削減</p>
+      </div>
+      <div class="recipe">
+        <h3>惑星間ナビゲーター</h3>
+        <span class="badge">機械組立 —— 月到着後に製造可能</span>
+        <p class="mat">鉄プレート ×6 ・ 磨いた月のサファイア ×3 ・ 回路 ×6</p>
+        <p class="pattern">ALA
+SLS
+ALA
+SLS
+ALA</p>
+        <p class="legend">A＝鉄プレート ・ L＝磨いた月のサファイア ・ S＝回路</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.05rem; margin:1.6rem 0 .2rem">初月到達に必要な主要素材（目安）</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>素材</th><th>数量の目安</th><th>主な用途</th></tr></thead>
+        <tbody>
+          <tr><td>鉄プレート</td><td>40 枚以上</td><td>エンジン・ステーション・制御盤・宇宙服・回路</td></tr>
+          <tr><td>鉄インゴット</td><td>防具一式＋数個</td><td>鉄の防具、コンピュータラック</td></tr>
+          <tr><td>羊毛</td><td>11 個</td><td>宇宙服</td></tr>
+          <tr><td>着色ガラス</td><td>5 個</td><td>宇宙服ヘルメット</td></tr>
+          <tr><td>アメジスト / 銅 / 金</td><td>各 5 個（＋研磨用）</td><td>回路 ×3</td></tr>
+          <tr><td>精密メカニズム</td><td>2 個</td><td>ロケットステーション</td></tr>
+          <tr><td>石炭</td><td>バケツ 1 本 = 3 個</td><td>液状炭化水素（燃料）</td></tr>
+          <tr><td>紙やすり</td><td>1 個</td><td>アメジスト研磨</td></tr>
+          <tr><td>スーパーグルー</td><td>適量</td><td>ロケット構造の一体化</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--fg-dim); font-size:13px; margin:-.4rem 0 0">※ 照準コンピュータを作る場合は回路 ×3・精密メカニズム ×3・磨いたダイヤ ×3 が追加で必要。数値はレシピからの概算です。</p>
+  </section>
+
+  <!-- PHASE 04 -->
+  <section class="phase" id="p4">
+    <div class="phase-head"><span class="phase-num">04</span><h2>発射 → 着月 → 帰還</h2></div>
+    <p class="phase-goal">目標：<strong>生きて着陸し、生きて帰る</strong>。</p>
+    <ul class="check">
+      <li>バケツまたはポンプで液状炭化水素をロケットの流体タンクに注入</li>
+      <li>宇宙服をフル装備し酸素を確認、座席に座る</li>
+      <li>ロケット制御盤を右クリックで離陸</li>
+      <li>着陸時は<strong>制御盤をクリックして必ず減速</strong> —— 激突すると「大人しすぎない爆発」が起きます</li>
+      <li>月面では宇宙服の酸素残量を常に確認；帰還も同じ手順（ロケットステーション + スターマップ）</li>
+    </ul>
+    <div class="callout">
+      <span class="co-label">警告</span>
+      月面ミッション最大の死因は「減速忘れ」と「酸素切れ」。進入は早めに減速し、酸素が尽きる前にコックピットへ。
+    </div>
+  </section>
+
+  <!-- PHASE 05 -->
+  <section class="phase" id="p5">
+    <div class="phase-head"><span class="phase-num">05</span><h2>月の資源</h2></div>
+    <p class="phase-goal">公式の進行は現在ここ（月）まで。火星以降は今後の実装予定です。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>対象</th><th>産出</th></tr></thead>
+        <tbody>
+          <tr><td>月のサファイアジオード</td><td>高 tier 機械の素材（アメジストジオードと同じ構造）</td></tr>
+          <tr><td>グロウストーン鉱石</td><td>上位ポーションのアンロック</td></tr>
+          <tr><td>放棄された月面基地</td><td>ルートチェスト。専用エンチャント「Frostbite」など</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--fg-dim); font-size:14px; margin:0">次の一手・火星：火星鉄鉱石 ＋ 火山灰 → 火星鋼。Tier 2 断熱材・火星鋼宇宙服・上位機械の素材になります。</p>
+  </section>
+
+  <!-- PHASE 06 -->
+  <section class="phase" id="p6">
+    <div class="phase-head"><span class="phase-num">06</span><h2>月面基地の三大システム</h2></div>
+    <p class="phase-goal">真空の中で生き延びるには、<strong>電力・酸素・温度</strong>の 3 システムを同時に回す必要があります。</p>
+    <div class="grid2">
+      <div class="sys">
+        <h3>電力</h3>
+        <p>短期：燃焼エンジンでロケット燃料を燃やす（ロケットに挿して電力を借りるのも可 —— 帰還分の燃料は必ず残す）。補助：ソーラーパネルは昼のみ有効。大気がなく太陽に近いほど強力。日照センサーで夜間は停止。</p>
+        <p>長期：蒸気機関 —— 液体水と外部電源が必要。ブレイズバーナーに液体水素を噴射すると最大出力。</p>
+      </div>
+      <div class="sys">
+        <h3>酸素</h3>
+        <p>電気分解機で水から酸素を生成（青ポート＝酸素、オレンジ＝水素）→ 配管で酸素シーラーへ（背面に酸素・底部に回転動力）。</p>
+        <p>基地に隙間があると酸素が漏れます。大きすぎる場合は仕切ってシーラーを複数台（複数台で含氧ブロック数は増えません）。酸素検知器 ＋ ピストンで破口を自動封鎖。宇宙服の補給は酸素フィラー：背面に酸素、胸元アイテムを持って正面を右クリック。</p>
+      </div>
+      <div class="sys">
+        <h3>温度</h3>
+        <p>温度調節器は最低 2 台：1 台は Box モードで液体水のプール、もう 1 台は Fill Environment モードで室内温度を維持。</p>
+        <p>凍った水は Fill Environment では解凍できず、Box モードだけが解凍できます —— 基地存亡のバックアップ手段です。</p>
+      </div>
+      <div class="sys">
+        <h3>生活</h3>
+        <p>真空と極温は無防備なプレイヤーに継続ダメージ：基地の外に出る前に酸素残量を確認し、帰還用燃料は十分に残す。アイスボックス ＋ 温度調節器で食材を冷凍でき、アイスクリーム工場も作れます。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0">出典 — Northstar は個人開発中の WIP mod です。仕様はバージョンで変わる可能性があるため、サーバー導入前にシングルプレイヤーで全工程を一度テストしてください。</p>
+    <div class="src">
+      <a href="https://github.com/lightning2401/northstar/wiki">公式 GitHub Wiki</a>
+      <a href="https://modrinth.com/mod/create-northstar">Modrinth</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/create-northstar">CurseForge</a>
+      <a href="https://github.com/lightning2401/northstar/issues/59">燃料レシピの話題（Issue #59）</a>
+    </div>
+  </footer>
+
+</main>

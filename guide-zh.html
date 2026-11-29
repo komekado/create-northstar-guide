@@ -1,0 +1,347 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>登月任務簡報</title>
+<!--
+  Design plan — Create: Northstar mission briefing
+  Layout: single-column mission brief; each phase is a numbered section with a data table.
+  Color tokens (single-dark, deliberate): deep-space navy ground, suit-white text, fuel-orange accent,
+  moon-silver / mars-rust reserved for stage marking only.
+  Type: Orbitron (Latin display / phase numerals) + Noto Sans TC (body), tabular-nums for tables.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0E1A;
+    --bg-raise: #131830;
+    --bg-inset: #0E1224;
+    --line: #262D52;
+    --line-soft: #1B2140;
+    --fg: #E9EDF9;
+    --fg-dim: #98A1C6;
+    --accent: #FF8A3D;
+    --accent-deep: #C25A1D;
+    --moon: #C9D4EA;
+    --mars: #D96C4F;
+    --warn: #FFC857;
+    --font-display: 'Orbitron', 'Noto Sans TC', sans-serif;
+    --font-body: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.75;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-deep); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ── Hero ─────────────────────────────── */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+    padding-bottom: 3rem;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(233,237,249,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 8%, rgba(233,237,249,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 30%, rgba(201,212,234,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 14%, rgba(233,237,249,.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 38%, rgba(255,138,61,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 46% 48%, rgba(233,237,249,.4) 50%, transparent 51%),
+      radial-gradient(120% 90% at 50% -10%, #1A2148 0%, var(--bg) 62%);
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  .hero h1 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    line-height: 1.25;
+    margin: 0 0 .9rem;
+    text-wrap: balance;
+  }
+  .hero .sub { color: var(--fg-dim); margin: 0 0 1.5rem; max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    font-size: 12px;
+    padding: .3rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-dim);
+    background: var(--bg-raise);
+  }
+  .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+
+  /* ── Phase sections ───────────────────── */
+  .phase { padding-block: 2.6rem; border-top: 1px solid var(--line-soft); }
+  .phase-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: .4rem; }
+  .phase-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .06em;
+  }
+  .phase h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .phase-goal { color: var(--fg-dim); margin: .2rem 0 1.4rem; font-size: 14px; }
+  .phase-goal strong { color: var(--moon); font-weight: 500; }
+
+  /* ── Tables ───────────────────────────── */
+  .scroll { overflow-x: auto; margin: 0 0 1.2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    min-width: 520px;
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--fg-dim);
+    border-bottom: 1px solid var(--line);
+    padding: .5rem .75rem .5rem 0;
+    white-space: nowrap;
+  }
+  td { padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 500; }
+  .t-key { color: var(--moon); font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+
+  /* ── Callouts & checklists ────────────── */
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: var(--bg-raise);
+    padding: .8rem 1.1rem;
+    margin: 1.2rem 0;
+    font-size: 14px;
+  }
+  .callout.accent { border-left-color: var(--accent); }
+  .callout .co-label { color: var(--warn); font-weight: 700; font-size: 12px; letter-spacing: .15em; display: block; margin-bottom: .2rem; }
+  .callout.accent .co-label { color: var(--accent); }
+
+  ul.check { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+  ul.check li { padding-left: 1.7em; position: relative; margin-bottom: .55rem; }
+  ul.check li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  .items { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.2rem; padding: 0; }
+  .item {
+    background: var(--bg-inset);
+    border: 1px solid var(--line-soft);
+    padding: .45rem .85rem;
+    font-size: 13px;
+  }
+  .item b { color: var(--moon); font-weight: 500; margin-right: .4em; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .sys { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: 1.1rem 1.2rem; }
+  .sys h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--moon); }
+  .sys p { margin: 0; font-size: 14px; }
+  .sys p + p { margin-top: .5rem; }
+
+  /* ── Footer ───────────────────────────── */
+  footer { border-top: 1px solid var(--line-soft); padding-block: 2.2rem 3rem; color: var(--fg-dim); font-size: 13px; }
+  footer .src { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; transition: none; }
+  }
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Create: Northstar 0.6.6 — Mission Briefing</p>
+    <h1>登月任務簡報</h1>
+    <p class="sub">從地球的天文台到月球表面：一頁讀完觀測、燃料、火箭、發射與月球基地的完整流程。階段有先後順序，照 01 → 06 進行。</p>
+    <div class="chips">
+      <span class="chip">Minecraft 1.20.1 · Forge 47</span>
+      <span class="chip">依賴 Create 6 + GeckoLib</span>
+      <span class="chip warn">官方未測試多人連線</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- PHASE 01 -->
+  <section class="phase" id="p1">
+    <div class="phase-head"><span class="phase-num">01</span><h2>天文觀測 — 解鎖目的地</h2></div>
+    <p class="phase-goal">沒觀測過的星球無法設為目的地。目標：<strong>月球星圖</strong> ×1。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>步驟</th><th>操作</th><th>材料 / 條件</th></tr></thead>
+        <tbody>
+          <tr><td>放置望遠鏡</td><td>放在戶外，前方需數格淨空</td><td>黃銅 ×2、紫水晶 ×1、木棒 ×3</td></tr>
+          <tr><td>觀測天體</td><td>右鍵開啟，拖曳掃過夜空，點擊月球鎖定</td><td>晴朗夜空；背包需有紙 ×1 → 產出「天文觀測紀錄」</td></tr>
+          <tr><td>合成天文台桌</td><td>放置後用來合併紀錄</td><td>合成天文台桌本體</td></tr>
+          <tr><td>合成月球星圖</td><td>將 3 張觀測紀錄合併成星圖</td><td>3 張紀錄的座標差（X 與 Y 各自合計）須 &gt; 30 —— 不能站在原地連拍三張</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="co-label">注意</span>
+      座標差不足時，天文台桌會拒絕合成。換個地點、間隔幾個夜晚再觀測即可。
+    </div>
+  </section>
+
+  <!-- PHASE 02 -->
+  <section class="phase" id="p2">
+    <div class="phase-head"><span class="phase-num">02</span><h2>燃料 — 先備好第一桶油</h2></div>
+    <p class="phase-goal">目標：<strong>液態碳氫化合物</strong>（Tier 1）足夠灌滿火箭油箱。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>燃料</th><th>tier</th><th>燃料值</th><th>取得方式</th></tr></thead>
+        <tbody>
+          <tr><td>液態碳氫化合物</td><td class="t-key">T1</td><td>+1</td><td>加熱的機盆（Basin + 燃焰加熱器）放入煤炭 ×3，用桶裝取。首航月球用這個就夠</td></tr>
+          <tr><td>氫氣</td><td class="t-key">T2</td><td>+2</td><td>電解機電解水（頂部進水、底部進動力），從橙色口抽出</td></tr>
+          <tr><td>液態氫</td><td class="t-key">T3</td><td>+4</td><td>冰箱冷凍氫氣，需溫度調節器 Box 模式調至配方溫度</td></tr>
+          <tr><td>甲烷</td><td class="t-key">T2</td><td>+2</td><td>目前版本無法取得</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PHASE 03 -->
+  <section class="phase" id="p3">
+    <div class="phase-head"><span class="phase-num">03</span><h2>建造火箭</h2></div>
+    <p class="phase-goal">火箭不是合成出來的成品，而是一座 Create 結構。目標：<strong>能密封載人的火箭 + 全套太空衣</strong>。</p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>組件</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>發射台 Launch Pad</td><td>鋪在火箭正下方，作為起飛地基</td></tr>
+          <tr><td>噴射引擎 Jet Engine</td><td>數量取決於出發地與目的地的重力、大氣；地球 → 月球 T1 即可</td></tr>
+          <tr><td>流體槽 Fluid Tank</td><td>儲放燃料；不需與引擎相連也能作用</td></tr>
+          <tr><td>火箭控制台</td><td>操控起飛與降落減速</td></tr>
+          <tr><td>火箭站 Rocket Station</td><td>放入月球星圖設定目的地，並負責組裝 / 拆解</td></tr>
+          <tr><td>座椅</td><td>載人唯一可靠的存活方式，必備</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>隔熱層（放結構任意處皆有效）</th><th>tier</th><th>護盾值</th></tr></thead>
+        <tbody>
+          <tr><td>鐵方塊</td><td class="t-key">T1</td><td>+3 —— 赴月等級</td></tr>
+          <tr><td>火星鋼方塊</td><td class="t-key">T2</td><td>+8</td></tr>
+          <tr><td>鎢方塊</td><td class="t-key">T3</td><td>+20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout accent">
+      <span class="co-label">組裝三條件</span>
+      ① 火箭對準發射台 ② 座艙完全密封（人坐在密閉空間內）③ 全結構以 Super Glue 黏成一體。三者缺一就無法點火。
+    </div>
+
+    <p style="margin:0 0 .7rem">出發前裝備：</p>
+    <div class="items">
+      <span class="item"><b>鐵太空衣</b>頭盔</span>
+      <span class="item"><b>鐵太空衣</b>胸甲</span>
+      <span class="item"><b>鐵太空衣</b>護腿</span>
+      <span class="item"><b>鐵太空衣</b>靴子</span>
+      <span class="item">氧氣</span>
+    </div>
+
+    <p style="margin:0 0 .7rem">選配（想省油或去行星再做）：</p>
+    <div class="items">
+      <span class="item"><b>電腦架 + 目標電腦</b>最多 160 台，省油至 40%</span>
+      <span class="item"><b>星際領航員</b>行星際旅行所需</span>
+    </div>
+  </section>
+
+  <!-- PHASE 04 -->
+  <section class="phase" id="p4">
+    <div class="phase-head"><span class="phase-num">04</span><h2>發射 → 登月 → 返航</h2></div>
+    <p class="phase-goal">目標：<strong>活著降落，再活著回來</strong>。</p>
+    <ul class="check">
+      <li>用桶或幫浦把碳氫化合物灌進火箭的流體槽</li>
+      <li>穿好全套太空衣、確認氧氣充足，坐進座椅</li>
+      <li>對火箭控制台右鍵起飛</li>
+      <li>降落階段<strong>務必持續點擊控制台減速</strong>——撞地太用力會引發規模不小的爆炸</li>
+      <li>月面行走時留意太空衣氧氣存量；返航流程與發射相同（火箭站 + 星圖）</li>
+    </ul>
+    <div class="callout">
+      <span class="co-label">警告</span>
+      登月最大的死因是「忘了減速」與「氧氣耗盡」。進場提早減速，氧氣見底前先回座艙。
+    </div>
+  </section>
+
+  <!-- PHASE 05 -->
+  <section class="phase" id="p5">
+    <div class="phase-head"><span class="phase-num">05</span><h2>月球資源</h2></div>
+    <p class="phase-goal">官方進度目前以月球為終點；火星內容已在計畫中。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>目標</th><th>產出</th></tr></thead>
+        <tbody>
+          <tr><td>月球藍寶石晶洞</td><td>高階機械材料（結構類似紫水晶晶洞）</td></tr>
+          <tr><td>螢光石礦</td><td>解鎖更高階藥水</td></tr>
+          <tr><td>廢棄月球基地</td><td>戰利品箱，含獨家「Frostbite」附魔</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--fg-dim); font-size:14px; margin:0">下一站火星：火星鐵礦 + 火山灰 → 火星鋼，用於 T2 隔熱、火星鋼太空衣與進階機械。</p>
+  </section>
+
+  <!-- PHASE 06 -->
+  <section class="phase" id="p6">
+    <div class="phase-head"><span class="phase-num">06</span><h2>月球基地三大系統</h2></div>
+    <p class="phase-goal">在真空裡活下去，靠 <strong>動力、氧氣、溫度</strong> 三套系統同時運轉。</p>
+    <div class="grid2">
+      <div class="sys">
+        <h3>動力</h3>
+        <p>短期：燃燒引擎燒火箭燃料（可先插在火箭上借電，記得留夠回程燃料）。輔助：太陽能板只在白天有效，無大氣、近太陽更強，配日光感測器夜間斷電。</p>
+        <p>長期：蒸汽機 —— 需液態水，且要先有其他電力才能啟動；燃焰加熱器噴液態氫可拉滿輸出。</p>
+      </div>
+      <div class="sys">
+        <h3>氧氣</h3>
+        <p>電解機電解水產氧（藍口出氧、橙口出氫）→ 管線接氧氣密封機（背面進氧、底部進動力）。</p>
+        <p>基地不能有任何縫隙；太大就隔間並多台密封機（多台不會增加含氧量）。裝氧氣偵測器 + 活塞自動封鎖破口。補太空衣用氧氣填充機：背面進氧、手持胸甲右鍵正面。</p>
+      </div>
+      <div class="sys">
+        <h3>溫度</h3>
+        <p>至少兩台溫度調節器：一台 Box 模式框出液態水池，一台 Fill Environment 模式維持室內溫度。</p>
+        <p>水結凍後 Fill Environment 無法解凍，只有 Box 模式可以 —— 這是基地存亡的備份手段。</p>
+      </div>
+      <div class="sys">
+        <h3>起居</h3>
+        <p>真空與溫度會持續傷害無防護的玩家：離開基地先確認氧氣存量，回程留足火箭燃料。冰箱 + 溫度調節器可冷凍食材，順手做個冰品廚房。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0">資料來源 — Northstar 為單人開發的 WIP 模組，細節可能隨版本變動；伺服器遊玩前請先在單人世界完整測試一次。</p>
+    <div class="src">
+      <a href="https://github.com/lightning2401/northstar/wiki">官方 GitHub Wiki</a>
+      <a href="https://modrinth.com/mod/create-northstar">Modrinth</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/create-northstar">CurseForge</a>
+      <a href="https://github.com/lightning2401/northstar/issues/59">燃料配方討論 Issue #59</a>
+    </div>
+  </footer>
+
+</main>
