@@ -1,0 +1,8 @@
+{
+  "host": "你的SFTP主機名.ultraservers.com",
+  "port": 22,
+  "user": "SFTP帳號",
+  "password": "SFTP密碼",
+  "remoteBase": "/world的完整路徑，例如 /plugins/.../world",
+  "serverName": "MineAllSMP"
+}
