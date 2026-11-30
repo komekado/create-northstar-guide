@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>登月進度板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<title>月面進行状況</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
   :root {
     color-scheme: dark;
@@ -27,7 +27,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+    font-family: 'Noto Sans JP', sans-serif;
     font-size: 15px;
     line-height: 1.8;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -123,56 +123,56 @@
 <div class="hero">
   <div class="wrap">
     <p class="eyebrow">MineAllSMP — Moon Mission</p>
-    <h1>登月進度板 <span style="font-size:.6em; color:var(--fg-dim); font-weight:500">月面進行状況</span></h1>
-    <p class="sub">材料收集與攻略階段一覽 —— 資料來自伺服器的統計與進度檔 · <a href="index.html">攻略手冊</a></p>
-    <p class="banner" id="sample-banner">範例資料 —— 收集器尚未接上伺服器 · サンプルデータ（サーバー未接続）</p>
-    <p class="err" id="load-err">讀取不到 data/progress.json —— 確認檔案已上傳後重新整理。</p>
+    <h1>月面ミッション進行状況</h1>
+    <p class="sub">素材収集と攻略ステージの一覧 —— データはサーバーの統計・進捗ファイルから生成 · <a href="guide-ja.html">攻略手順書</a></p>
+    <p class="banner" id="sample-banner">サンプルデータ —— コレクターがサーバーに未接続です</p>
+    <p class="err" id="load-err">data/progress.json を読み込めませんでした —— ファイルがアップロードされているか確認して再読み込みしてください。</p>
   </div>
 </div>
 
 <main class="wrap">
   <section>
-    <h2>攻略階段 <span>ステージ別達成数</span></h2>
+    <h2>攻略ステージ <span>ステージ別達成数</span></h2>
     <div class="stages" id="stages"></div>
-    <p class="foot-note" style="margin-top:.9rem">※ 燃料為流體，統計檔追蹤不到；此處以「引擎已合成」間接推定。/ 燃料（液体）は統計に記録されないため「エンジン合成済み」で推定しています。</p>
+    <p class="foot-note" style="margin-top:.9rem">※ 燃料（液体）は統計に記録されないため「エンジン合成済み」で推定しています。</p>
   </section>
 
   <section>
-    <h2>玩家進度 <span>プレイヤー別</span></h2>
+    <h2>プレイヤー別 <span>素材収集とステージ</span></h2>
     <div id="players"></div>
   </section>
 
   <section>
-    <h2>資料更新 <span>データ更新</span></h2>
+    <h2>データ更新 <span>更新情報</span></h2>
     <p class="foot-note" id="updated">—</p>
-    <p class="foot-note">收集器讀取 <code>world/stats/</code>、<code>world/advancements/</code>、<code>usercache.json</code> 產生本頁資料；統計檔在伺服器自動存檔與玩家登出時更新。</p>
+    <p class="foot-note">コレクターが <code>world/stats/</code>・<code>world/advancements/</code>・<code>usercache.json</code> を読んでこのページのデータを生成しています。統計ファイルはサーバーの自動セーブ（約5分ごと）とログアウト時に更新されます。</p>
   </section>
 </main>
 
 <script>
 (function () {
   var STAGES = [
-    { key: "telescope", zh: "望遠鏡", ja: "望遠鏡" },
-    { key: "starmap",   zh: "星圖",   ja: "星図" },
-    { key: "engine",    zh: "引擎",   ja: "エンジン" },
-    { key: "station",   zh: "火箭站", ja: "ロケット局" },
-    { key: "controls",  zh: "控制台", ja: "制御盤" },
-    { key: "moon",      zh: "登月",   ja: "月面着陸" },
-    { key: "mars",      zh: "火星",   ja: "火星" }
+    { key: "telescope", ja: "望遠鏡" },
+    { key: "starmap",   ja: "星図" },
+    { key: "engine",    ja: "エンジン" },
+    { key: "station",   ja: "ロケット局" },
+    { key: "controls",  ja: "制御盤" },
+    { key: "moon",      ja: "月面着陸" },
+    { key: "mars",      ja: "火星" }
   ];
   var MATERIALS = [
-    { key: "iron_sheet",         zh: "鐵板",     ja: "鉄プレート",     target: 40 },
-    { key: "iron_ingot",         zh: "鐵錠",     ja: "鉄インゴット",   target: 30 },
-    { key: "wool",               zh: "羊毛",     ja: "羊毛",           target: 11 },
-    { key: "amethyst",           zh: "紫水晶",   ja: "アメジスト",     target: 12 },
-    { key: "tinted_glass",       zh: "著色玻璃", ja: "着色ガラス",     target: 5 },
-    { key: "copper_ingot",       zh: "銅錠",     ja: "銅インゴット",   target: 5 },
-    { key: "gold_ingot",         zh: "金錠",     ja: "金インゴット",   target: 5 },
-    { key: "brass_ingot",        zh: "真銅",     ja: "真鍮",           target: 2 },
-    { key: "precision_mechanism",zh: "精密機構", ja: "精密メカニズム", target: 2 },
-    { key: "coal",               zh: "煤炭",     ja: "石炭",           target: 9 },
-    { key: "paper",              zh: "紙",       ja: "紙",             target: 6 },
-    { key: "super_glue",         zh: "超級黏膠", ja: "スーパーグルー", target: 1 }
+    { key: "iron_sheet",          ja: "鉄プレート",     target: 40 },
+    { key: "iron_ingot",          ja: "鉄インゴット",   target: 30 },
+    { key: "wool",                ja: "羊毛",           target: 11 },
+    { key: "amethyst",            ja: "アメジスト",     target: 12 },
+    { key: "tinted_glass",        ja: "着色ガラス",     target: 5 },
+    { key: "copper_ingot",        ja: "銅インゴット",   target: 5 },
+    { key: "gold_ingot",          ja: "金インゴット",   target: 5 },
+    { key: "brass_ingot",         ja: "真鍮",           target: 2 },
+    { key: "precision_mechanism", ja: "精密メカニズム", target: 2 },
+    { key: "coal",                ja: "石炭",           target: 9 },
+    { key: "paper",               ja: "紙",             target: 6 },
+    { key: "super_glue",          ja: "スーパーグルー", target: 1 }
   ];
 
   function el(tag, cls, text) {
@@ -188,7 +188,7 @@
       var done = players.filter(function (p) { return p.stages && p.stages[s.key]; }).length;
       var total = players.length || 1;
       var tile = el("div", "stage" + (done === total && total > 0 ? " done" : ""));
-      tile.appendChild(el("div", "s-name", s.zh + " · " + s.ja));
+      tile.appendChild(el("div", "s-name", s.ja));
       var num = el("div", "s-num");
       num.appendChild(document.createTextNode(String(done)));
       num.appendChild(el("small", null, " / " + total));
@@ -208,13 +208,13 @@
       var card = el("div", "player");
       var head = el("div", "p-head");
       head.appendChild(el("span", "p-name", p.name));
-      if (p.moon_at) head.appendChild(el("span", "p-moon", "🌙 " + p.moon_at + " 登月"));
+      if (p.moon_at) head.appendChild(el("span", "p-moon", "🌙 " + p.moon_at + " 月面着陸"));
       card.appendChild(head);
 
       var chips = el("div", "chips");
       STAGES.forEach(function (s) {
         var c = el("span", "chip" + (p.stages && p.stages[s.key] ? " done" : ""),
-          (p.stages && p.stages[s.key] ? "✓ " : "○ ") + s.zh + " " + s.ja);
+          (p.stages && p.stages[s.key] ? "✓ " : "○ ") + s.ja);
         chips.appendChild(c);
       });
       card.appendChild(chips);
@@ -224,7 +224,7 @@
         var v = (p.materials && typeof p.materials[m.key] === "number") ? p.materials[m.key] : 0;
         var done = v >= m.target;
         var row = el("div", "mat");
-        row.appendChild(el("span", "m-label", m.zh + " " + m.ja));
+        row.appendChild(el("span", "m-label", m.ja));
         var bar = el("div", "m-bar");
         var fill = document.createElement("i");
         if (done) fill.className = "full";
@@ -247,7 +247,7 @@
     .then(function (data) {
       var players = data.players || [];
       document.getElementById("updated").textContent =
-        "伺服器：" + (data.server || "—") + " · 最後更新：" + (data.updated || "—");
+        "サーバー：" + (data.server || "—") + " · 最終更新：" + (data.updated || "—");
       if (data.sample) document.getElementById("sample-banner").className = "banner show";
       renderStages(players);
       renderPlayers(players);
