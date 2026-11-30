@@ -73,15 +73,17 @@
 
   section { border-top: 1px solid var(--line-soft); padding-block: 2rem; }
 
-  /* ── Server stage tiles ───────────────── */
-  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
-  @media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
-  .stage { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: .8rem .9rem; }
-  .stage .s-name { font-size: 13px; color: var(--fg-dim); margin-bottom: .3rem; }
-  .stage .s-status { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--fg-dim); }
+  /* ── Server stage rows ────────────────── */
+  .stages { display: grid; gap: .7rem; }
+  .stage { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: .85rem 1rem; }
+  .s-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+  .stage .s-name { font-size: 1rem; font-weight: 700; color: var(--fg); }
+  .stage .s-status { font-size: 13px; font-weight: 700; color: var(--fg-dim); margin-left: auto; white-space: nowrap; }
   .stage.done { border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
   .stage.done .s-status { color: var(--ok); }
-  .stage .s-by { font-size: 12px; color: var(--fg-dim); margin-top: .25rem; overflow-wrap: anywhere; }
+  .stage .s-by { font-size: 12px; color: var(--fg-dim); margin-top: .3rem; overflow-wrap: anywhere; }
+  .stage .s-mat { font-size: 13px; color: var(--fg-dim); margin-top: .3rem; }
+  .stage .s-mat b { color: var(--moon); font-weight: 500; }
   .stage .s-bar { height: 4px; background: var(--bg-inset); border-radius: 2px; margin-top: .55rem; overflow: hidden; }
   .stage .s-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
   .stage.done .s-bar i { background: var(--ok); }
@@ -140,13 +142,18 @@
 <script>
 (function () {
   var STAGES = [
-    { key: "telescope", ja: "望遠鏡" },
-    { key: "starmap",   ja: "星図" },
-    { key: "engine",    ja: "エンジン" },
-    { key: "station",   ja: "ロケット局" },
-    { key: "controls",  ja: "制御盤" },
-    { key: "moon",      ja: "月面着陸" },
-    { key: "mars",      ja: "火星" }
+    { key: "telescope", ja: "望遠鏡",
+      mat: "アメジストの欠片 ×1・真鍮 ×2・棒 ×3" },
+    { key: "starmap", ja: "星図",
+      mat: "天文観測記録 ×3（観測ごとに紙 ×1）・天文台テーブル＝木のハーフブロック ×4・鉄インゴット ×1・樹皮を剥いだ原木 ×1" },
+    { key: "engine", ja: "エンジン",
+      mat: "鉄プレート ×7・流体タンク ×1・プロペラ ×1" },
+    { key: "station", ja: "ロケット局",
+      mat: "鉄プレート ×10・精密メカニズム ×2・回路 ×2・鉄製歯車 ×1（軸＋工業用鉄ブロック）・照準コンピュータ ×1・軸 ×1" },
+    { key: "controls", ja: "制御盤",
+      mat: "レバー ×2・鉄プレート ×5・回路 ×1" },
+    { key: "moon", ja: "月面着陸",
+      mat: "鉄の宇宙服一式（鉄プレート ×15・羊毛 ×11・着色ガラス ×5・鉄の防具一式・銅の背負いタンク）・燃料＝石炭 ×3で1バケツ・断熱の鉄ブロック・スーパーグルー" }
   ];
   var MATERIALS = [
     { key: "iron_sheet",          ja: "鉄プレート",     target: 40 },
@@ -170,23 +177,29 @@
     return e;
   }
 
-  // 階段以伺服器全體計量：誰達成、幾人達成
+  // 階段以伺服器全體計量：達成狀態 + 所需材料
   function renderStages(st) {
     var box = document.getElementById("stages");
     STAGES.forEach(function (s) {
       var info = (st && st[s.key]) || { done: false, by: [] };
-      var tile = el("div", "stage" + (info.done ? " done" : ""));
-      tile.appendChild(el("div", "s-name", s.ja));
-      tile.appendChild(el("div", "s-status", info.done ? "✓ クリア" : "○ 未達成"));
+      var row = el("div", "stage" + (info.done ? " done" : ""));
+      var head = el("div", "s-head");
+      head.appendChild(el("div", "s-name", s.ja));
+      head.appendChild(el("div", "s-status", info.done ? "✓ クリア" : "○ 未達成"));
+      row.appendChild(head);
       if (info.done && info.by && info.by.length) {
-        tile.appendChild(el("div", "s-by", info.by.length + "人 · " + info.by.join("・")));
+        row.appendChild(el("div", "s-by", "達成者: " + info.by.join("・")));
       }
+      var mat = el("div", "s-mat");
+      mat.appendChild(el("b", null, "素材: "));
+      mat.appendChild(document.createTextNode(s.mat));
+      row.appendChild(mat);
       var bar = el("div", "s-bar");
       var fill = document.createElement("i");
       fill.style.width = info.done ? "100%" : "0%";
       bar.appendChild(fill);
-      tile.appendChild(bar);
-      box.appendChild(tile);
+      row.appendChild(bar);
+      box.appendChild(row);
     });
   }
 
