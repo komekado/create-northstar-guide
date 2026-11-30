@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登月進度板</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0E1A;
+    --bg-raise: #131830;
+    --bg-inset: #0E1224;
+    --line: #262D52;
+    --line-soft: #1B2140;
+    --fg: #E9EDF9;
+    --fg-dim: #98A1C6;
+    --accent: #FF8A3D;
+    --accent-deep: #C25A1D;
+    --moon: #C9D4EA;
+    --ok: #6FCF8E;
+    --warn: #FFC857;
+    --font-display: 'Orbitron', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 3rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+    padding-bottom: 1.8rem;
+    background: radial-gradient(120% 90% at 50% -10%, #1A2148 0%, var(--bg) 62%);
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 500; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 .8rem;
+  }
+  h1 { font-size: clamp(1.6rem, 5.5vw, 2.2rem); line-height: 1.3; margin: 0 0 .5rem; font-weight: 700; }
+  .sub { color: var(--fg-dim); margin: 0; font-size: 14px; }
+  .sub a { border-bottom: 1px solid var(--accent-deep); }
+  .banner {
+    display: none;
+    border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+    color: var(--warn);
+    background: var(--bg-raise);
+    padding: .55rem .9rem;
+    font-size: 13px;
+    margin-top: 1rem;
+  }
+  .banner.show { display: block; }
+  .err {
+    display: none;
+    border: 1px solid var(--line);
+    background: var(--bg-raise);
+    padding: 1rem 1.2rem;
+    color: var(--fg-dim);
+    margin-top: 1rem;
+  }
+  .err.show { display: block; }
+
+  section { border-top: 1px solid var(--line-soft); padding-block: 2rem; }
+
+  /* ── Stage tiles ──────────────────────── */
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+  @media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+  .stage { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: .8rem .9rem; }
+  .stage .s-name { font-size: 13px; color: var(--fg-dim); margin-bottom: .2rem; }
+  .stage .s-num { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .stage .s-num small { font-size: .8rem; color: var(--fg-dim); font-weight: 500; }
+  .stage.done .s-num { color: var(--ok); }
+  .stage .s-bar { height: 4px; background: var(--bg-inset); border-radius: 2px; margin-top: .55rem; overflow: hidden; }
+  .stage .s-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .stage.done .s-bar i { background: var(--ok); }
+
+  /* ── Player cards ─────────────────────── */
+  .player { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: 1.1rem 1.2rem; }
+  .player + .player { margin-top: 1rem; }
+  .p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .8rem; }
+  .p-name { font-size: 1.1rem; font-weight: 700; }
+  .p-moon { color: var(--ok); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .chip {
+    font-size: 12px;
+    padding: .18rem .6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-dim);
+    background: var(--bg-inset);
+    white-space: nowrap;
+  }
+  .chip.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+
+  .mats { display: grid; grid-template-columns: 1fr; gap: .45rem; }
+  @media (min-width: 620px) { .mats { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; } }
+  .mat { display: grid; grid-template-columns: 6.5em 1fr auto; gap: .7rem; align-items: center; min-width: 0; }
+  .m-label { font-size: 13px; color: var(--fg-dim); white-space: nowrap; }
+  .m-bar { height: 8px; background: var(--bg-inset); border-radius: 4px; overflow: hidden; }
+  .m-bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .m-bar i.full { background: var(--ok); }
+  .m-num { font-size: 13px; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .m-num small { color: var(--fg-dim); }
+  .m-num.done { color: var(--ok); }
+
+  .foot-note { color: var(--fg-dim); font-size: 13px; }
+  section > h2 { font-size: 1.1rem; margin: 0 0 1rem; }
+  section > h2 span { color: var(--fg-dim); font-weight: 400; font-size: .85em; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MineAllSMP — Moon Mission</p>
+    <h1>登月進度板 <span style="font-size:.6em; color:var(--fg-dim); font-weight:500">月面進行状況</span></h1>
+    <p class="sub">材料收集與攻略階段一覽 —— 資料來自伺服器的統計與進度檔 · <a href="index.html">攻略手冊</a></p>
+    <p class="banner" id="sample-banner">範例資料 —— 收集器尚未接上伺服器 · サンプルデータ（サーバー未接続）</p>
+    <p class="err" id="load-err">讀取不到 data/progress.json —— 確認檔案已上傳後重新整理。</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>攻略階段 <span>ステージ別達成数</span></h2>
+    <div class="stages" id="stages"></div>
+    <p class="foot-note" style="margin-top:.9rem">※ 燃料為流體，統計檔追蹤不到；此處以「引擎已合成」間接推定。/ 燃料（液体）は統計に記録されないため「エンジン合成済み」で推定しています。</p>
+  </section>
+
+  <section>
+    <h2>玩家進度 <span>プレイヤー別</span></h2>
+    <div id="players"></div>
+  </section>
+
+  <section>
+    <h2>資料更新 <span>データ更新</span></h2>
+    <p class="foot-note" id="updated">—</p>
+    <p class="foot-note">收集器讀取 <code>world/stats/</code>、<code>world/advancements/</code>、<code>usercache.json</code> 產生本頁資料；統計檔在伺服器自動存檔與玩家登出時更新。</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var STAGES = [
+    { key: "telescope", zh: "望遠鏡", ja: "望遠鏡" },
+    { key: "starmap",   zh: "星圖",   ja: "星図" },
+    { key: "engine",    zh: "引擎",   ja: "エンジン" },
+    { key: "station",   zh: "火箭站", ja: "ロケット局" },
+    { key: "controls",  zh: "控制台", ja: "制御盤" },
+    { key: "moon",      zh: "登月",   ja: "月面着陸" },
+    { key: "mars",      zh: "火星",   ja: "火星" }
+  ];
+  var MATERIALS = [
+    { key: "iron_sheet",         zh: "鐵板",     ja: "鉄プレート",     target: 40 },
+    { key: "iron_ingot",         zh: "鐵錠",     ja: "鉄インゴット",   target: 30 },
+    { key: "wool",               zh: "羊毛",     ja: "羊毛",           target: 11 },
+    { key: "amethyst",           zh: "紫水晶",   ja: "アメジスト",     target: 12 },
+    { key: "tinted_glass",       zh: "著色玻璃", ja: "着色ガラス",     target: 5 },
+    { key: "copper_ingot",       zh: "銅錠",     ja: "銅インゴット",   target: 5 },
+    { key: "gold_ingot",         zh: "金錠",     ja: "金インゴット",   target: 5 },
+    { key: "brass_ingot",        zh: "真銅",     ja: "真鍮",           target: 2 },
+    { key: "precision_mechanism",zh: "精密機構", ja: "精密メカニズム", target: 2 },
+    { key: "coal",               zh: "煤炭",     ja: "石炭",           target: 9 },
+    { key: "paper",              zh: "紙",       ja: "紙",             target: 6 },
+    { key: "super_glue",         zh: "超級黏膠", ja: "スーパーグルー", target: 1 }
+  ];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function renderStages(players) {
+    var box = document.getElementById("stages");
+    STAGES.forEach(function (s) {
+      var done = players.filter(function (p) { return p.stages && p.stages[s.key]; }).length;
+      var total = players.length || 1;
+      var tile = el("div", "stage" + (done === total && total > 0 ? " done" : ""));
+      tile.appendChild(el("div", "s-name", s.zh + " · " + s.ja));
+      var num = el("div", "s-num");
+      num.appendChild(document.createTextNode(String(done)));
+      num.appendChild(el("small", null, " / " + total));
+      tile.appendChild(num);
+      var bar = el("div", "s-bar");
+      var fill = document.createElement("i");
+      fill.style.width = Math.round(done / total * 100) + "%";
+      bar.appendChild(fill);
+      tile.appendChild(bar);
+      box.appendChild(tile);
+    });
+  }
+
+  function renderPlayers(players) {
+    var box = document.getElementById("players");
+    players.forEach(function (p) {
+      var card = el("div", "player");
+      var head = el("div", "p-head");
+      head.appendChild(el("span", "p-name", p.name));
+      if (p.moon_at) head.appendChild(el("span", "p-moon", "🌙 " + p.moon_at + " 登月"));
+      card.appendChild(head);
+
+      var chips = el("div", "chips");
+      STAGES.forEach(function (s) {
+        var c = el("span", "chip" + (p.stages && p.stages[s.key] ? " done" : ""),
+          (p.stages && p.stages[s.key] ? "✓ " : "○ ") + s.zh + " " + s.ja);
+        chips.appendChild(c);
+      });
+      card.appendChild(chips);
+
+      var mats = el("div", "mats");
+      MATERIALS.forEach(function (m) {
+        var v = (p.materials && typeof p.materials[m.key] === "number") ? p.materials[m.key] : 0;
+        var done = v >= m.target;
+        var row = el("div", "mat");
+        row.appendChild(el("span", "m-label", m.zh + " " + m.ja));
+        var bar = el("div", "m-bar");
+        var fill = document.createElement("i");
+        if (done) fill.className = "full";
+        fill.style.width = Math.min(100, Math.round(v / m.target * 100)) + "%";
+        bar.appendChild(fill);
+        row.appendChild(bar);
+        var num = el("span", "m-num" + (done ? " done" : ""));
+        num.appendChild(document.createTextNode(done ? v + " ✓" : String(v)));
+        num.appendChild(el("small", null, " / " + m.target));
+        row.appendChild(num);
+        mats.appendChild(row);
+      });
+      card.appendChild(mats);
+      box.appendChild(card);
+    });
+  }
+
+  fetch("data/progress.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var players = data.players || [];
+      document.getElementById("updated").textContent =
+        "伺服器：" + (data.server || "—") + " · 最後更新：" + (data.updated || "—");
+      if (data.sample) document.getElementById("sample-banner").className = "banner show";
+      renderStages(players);
+      renderPlayers(players);
+    })
+    .catch(function () {
+      document.getElementById("load-err").className = "err show";
+    });
+})();
+</script>
+</body>
+</html>

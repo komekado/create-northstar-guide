@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "updated": "2026-11-30T20:00:00+08:00",
+  "server": "MineAllSMP",
+  "players": [
+    {
+      "name": "komekado",
+      "stages": { "telescope": true, "starmap": true, "engine": true, "station": true, "controls": true, "moon": true, "mars": false },
+      "materials": { "iron_sheet": 46, "iron_ingot": 34, "wool": 14, "amethyst": 15, "tinted_glass": 5, "copper_ingot": 8, "gold_ingot": 6, "brass_ingot": 4, "precision_mechanism": 3, "coal": 12, "paper": 9, "super_glue": 2 },
+      "moon_at": "2026-11-28 21:34"
+    },
+    {
+      "name": "mikan_77",
+      "stages": { "telescope": true, "starmap": true, "engine": true, "station": false, "controls": true, "moon": false, "mars": false },
+      "materials": { "iron_sheet": 31, "iron_ingot": 22, "wool": 11, "amethyst": 9, "tinted_glass": 5, "copper_ingot": 5, "gold_ingot": 5, "brass_ingot": 2, "precision_mechanism": 1, "coal": 7, "paper": 6, "super_glue": 1 },
+      "moon_at": null
+    },
+    {
+      "name": "Yuki_Ako",
+      "stages": { "telescope": true, "starmap": false, "engine": false, "station": false, "controls": false, "moon": false, "mars": false },
+      "materials": { "iron_sheet": 8, "iron_ingot": 15, "wool": 4, "amethyst": 6, "tinted_glass": 0, "copper_ingot": 2, "gold_ingot": 1, "brass_ingot": 2, "precision_mechanism": 0, "coal": 3, "paper": 4, "super_glue": 0 },
+      "moon_at": null
+    }
+  ]
+}
