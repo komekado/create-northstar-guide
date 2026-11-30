@@ -116,15 +116,29 @@ for (const uuid of uuids) {
     materials[rule.key] = matchKeys(picked, rule.pick) + matchKeys(crafted, rule.craft);
   }
 
-  players.push({ name: uuidToName[uuid] || uuid.slice(0, 8), stages, materials, moon_at: null });
+  players.push({ name: uuidToName[uuid] || uuid.slice(0, 8), stages, materials });
 }
 
-players.sort((a, b) => b.stages.moon - a.stages.moon || b.stages.station - a.stages.station || a.name.localeCompare(b.name));
+players.sort((a, b) => a.name.localeCompare(b.name));
+
+// 階段以伺服器全體計量：任一玩家達成即為完成，並記錄達成者
+const STAGE_KEYS = [...Object.keys(STAGE_ITEMS), "moon", "mars"];
+const stages = {};
+for (const k of STAGE_KEYS) {
+  const by = players.filter(p => p.stages[k]).map(p => p.name);
+  stages[k] = { done: by.length > 0, by };
+}
 
 // ── 寫入並推送 ───────────────────────────────────────
 const now = new Date();
 const updated = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16) + " (UTC+8)";
-const out = { sample: false, updated, server: cfg.serverName || "MineAllSMP", players };
+const out = {
+  sample: false,
+  updated,
+  server: cfg.serverName || "MineAllSMP",
+  stages,
+  players: players.map(p => ({ name: p.name, materials: p.materials })),
+};
 
 const outPath = join(REPO, "data", "progress.json");
 const prev = existsSync(outPath) ? readFileSync(outPath, "utf8") : "";

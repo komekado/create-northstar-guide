@@ -73,14 +73,15 @@
 
   section { border-top: 1px solid var(--line-soft); padding-block: 2rem; }
 
-  /* ── Stage tiles ──────────────────────── */
+  /* ── Server stage tiles ───────────────── */
   .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
   @media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
   .stage { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: .8rem .9rem; }
-  .stage .s-name { font-size: 13px; color: var(--fg-dim); margin-bottom: .2rem; }
-  .stage .s-num { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
-  .stage .s-num small { font-size: .8rem; color: var(--fg-dim); font-weight: 500; }
-  .stage.done .s-num { color: var(--ok); }
+  .stage .s-name { font-size: 13px; color: var(--fg-dim); margin-bottom: .3rem; }
+  .stage .s-status { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--fg-dim); }
+  .stage.done { border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+  .stage.done .s-status { color: var(--ok); }
+  .stage .s-by { font-size: 12px; color: var(--fg-dim); margin-top: .25rem; overflow-wrap: anywhere; }
   .stage .s-bar { height: 4px; background: var(--bg-inset); border-radius: 2px; margin-top: .55rem; overflow: hidden; }
   .stage .s-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
   .stage.done .s-bar i { background: var(--ok); }
@@ -88,20 +89,7 @@
   /* ── Player cards ─────────────────────── */
   .player { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: 1.1rem 1.2rem; }
   .player + .player { margin-top: 1rem; }
-  .p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .8rem; }
-  .p-name { font-size: 1.1rem; font-weight: 700; }
-  .p-moon { color: var(--ok); font-size: 13px; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-  .chip {
-    font-size: 12px;
-    padding: .18rem .6rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--fg-dim);
-    background: var(--bg-inset);
-    white-space: nowrap;
-  }
-  .chip.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+  .p-name { font-size: 1.1rem; font-weight: 700; display: block; margin-bottom: .9rem; }
 
   .mats { display: grid; grid-template-columns: 1fr; gap: .45rem; }
   @media (min-width: 620px) { .mats { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; } }
@@ -124,7 +112,7 @@
   <div class="wrap">
     <p class="eyebrow">MineAllSMP — Moon Mission</p>
     <h1>月面ミッション進行状況</h1>
-    <p class="sub">素材収集と攻略ステージの一覧 —— データはサーバーの統計・進捗ファイルから生成 · <a href="guide-ja.html">攻略手順書</a></p>
+    <p class="sub">サーバー全体の攻略ステージと、メンバー別の素材収集 —— データは統計・進捗ファイルから生成 · <a href="guide-ja.html">攻略手順書</a></p>
     <p class="banner" id="sample-banner">サンプルデータ —— コレクターがサーバーに未接続です</p>
     <p class="err" id="load-err">data/progress.json を読み込めませんでした —— ファイルがアップロードされているか確認して再読み込みしてください。</p>
   </div>
@@ -132,13 +120,13 @@
 
 <main class="wrap">
   <section>
-    <h2>攻略ステージ <span>ステージ別達成数</span></h2>
+    <h2>攻略ステージ <span>サーバー全体 —— 誰か1人が達成すればクリア</span></h2>
     <div class="stages" id="stages"></div>
     <p class="foot-note" style="margin-top:.9rem">※ 燃料（液体）は統計に記録されないため「エンジン合成済み」で推定しています。</p>
   </section>
 
   <section>
-    <h2>プレイヤー別 <span>素材収集とステージ</span></h2>
+    <h2>プレイヤー別 <span>素材収集</span></h2>
     <div id="players"></div>
   </section>
 
@@ -182,20 +170,20 @@
     return e;
   }
 
-  function renderStages(players) {
+  // 階段以伺服器全體計量：誰達成、幾人達成
+  function renderStages(st) {
     var box = document.getElementById("stages");
     STAGES.forEach(function (s) {
-      var done = players.filter(function (p) { return p.stages && p.stages[s.key]; }).length;
-      var total = players.length || 1;
-      var tile = el("div", "stage" + (done === total && total > 0 ? " done" : ""));
+      var info = (st && st[s.key]) || { done: false, by: [] };
+      var tile = el("div", "stage" + (info.done ? " done" : ""));
       tile.appendChild(el("div", "s-name", s.ja));
-      var num = el("div", "s-num");
-      num.appendChild(document.createTextNode(String(done)));
-      num.appendChild(el("small", null, " / " + total));
-      tile.appendChild(num);
+      tile.appendChild(el("div", "s-status", info.done ? "✓ クリア" : "○ 未達成"));
+      if (info.done && info.by && info.by.length) {
+        tile.appendChild(el("div", "s-by", info.by.length + "人 · " + info.by.join("・")));
+      }
       var bar = el("div", "s-bar");
       var fill = document.createElement("i");
-      fill.style.width = Math.round(done / total * 100) + "%";
+      fill.style.width = info.done ? "100%" : "0%";
       bar.appendChild(fill);
       tile.appendChild(bar);
       box.appendChild(tile);
@@ -206,18 +194,7 @@
     var box = document.getElementById("players");
     players.forEach(function (p) {
       var card = el("div", "player");
-      var head = el("div", "p-head");
-      head.appendChild(el("span", "p-name", p.name));
-      if (p.moon_at) head.appendChild(el("span", "p-moon", "🌙 " + p.moon_at + " 月面着陸"));
-      card.appendChild(head);
-
-      var chips = el("div", "chips");
-      STAGES.forEach(function (s) {
-        var c = el("span", "chip" + (p.stages && p.stages[s.key] ? " done" : ""),
-          (p.stages && p.stages[s.key] ? "✓ " : "○ ") + s.ja);
-        chips.appendChild(c);
-      });
-      card.appendChild(chips);
+      card.appendChild(el("span", "p-name", p.name));
 
       var mats = el("div", "mats");
       MATERIALS.forEach(function (m) {
@@ -249,7 +226,7 @@
       document.getElementById("updated").textContent =
         "サーバー：" + (data.server || "—") + " · 最終更新：" + (data.updated || "—");
       if (data.sample) document.getElementById("sample-banner").className = "banner show";
-      renderStages(players);
+      renderStages(data.stages);
       renderPlayers(players);
     })
     .catch(function () {
