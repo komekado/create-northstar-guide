@@ -1,0 +1,64 @@
+{
+  "updated": "2026-12-03 14:22:08",
+  "chests": [
+    {
+      "id": 1,
+      "items": {
+        "minecraft:apple": 3
+      },
+      "balls": {
+        "minecraft:pig": 2
+      }
+    },
+    {
+      "id": 2,
+      "items": {},
+      "balls": {
+        "alexsmobs:elephant": 1
+      }
+    },
+    {
+      "id": 3,
+      "items": {
+        "minecraft:apple": 5
+      },
+      "balls": {}
+    },
+    {
+      "id": 4,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 5,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 6,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 7,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 8,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 9,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 10,
+      "items": {},
+      "balls": {}
+    }
+  ],
+  "moves": []
+}
