@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>共有チェストログ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0E1A;
+    --bg-raise: #131830;
+    --bg-inset: #0E1224;
+    --line: #262D52;
+    --line-soft: #1B2140;
+    --fg: #E9EDF9;
+    --fg-dim: #98A1C6;
+    --accent: #FF8A3D;
+    --accent-deep: #C25A1D;
+    --moon: #C9D4EA;
+    --ok: #6FCF8E;
+    --warn: #FFC857;
+    --font-display: 'Orbitron', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 3rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+    padding-bottom: 1.8rem;
+    background: radial-gradient(120% 90% at 50% -10%, #1A2148 0%, var(--bg) 62%);
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 500; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 .8rem;
+  }
+  h1 { font-size: clamp(1.6rem, 5.5vw, 2.2rem); line-height: 1.3; margin: 0 0 .5rem; font-weight: 700; }
+  .sub { color: var(--fg-dim); margin: 0; font-size: 14px; }
+  .sub a { border-bottom: 1px solid var(--accent-deep); }
+  .banner {
+    display: none;
+    border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+    color: var(--warn);
+    background: var(--bg-raise);
+    padding: .55rem .9rem;
+    font-size: 13px;
+    margin-top: 1rem;
+  }
+  .banner.show { display: block; }
+  .err {
+    display: none;
+    border: 1px solid var(--line);
+    background: var(--bg-raise);
+    padding: 1rem 1.2rem;
+    color: var(--fg-dim);
+    margin-top: 1rem;
+  }
+  .err.show { display: block; }
+
+  section { border-top: 1px solid var(--line-soft); padding-block: 2rem; }
+  section > h2 { font-size: 1.1rem; margin: 0 0 1rem; }
+  section > h2 span { color: var(--fg-dim); font-weight: 400; font-size: .85em; }
+
+  /* ── Chest cards ──────────────────────── */
+  .chests { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+  @media (min-width: 620px) { .chests { grid-template-columns: 1fr 1fr; } }
+  .chest { background: var(--bg-raise); border: 1px solid var(--line-soft); padding: .9rem 1.05rem; }
+  .chest.empty { opacity: .55; }
+  .c-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .55rem; }
+  .c-name { font-weight: 700; }
+  .c-count { margin-left: auto; font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+  .c-row { display: flex; gap: .7rem; align-items: baseline; font-size: 13.5px; }
+  .c-row + .c-row { margin-top: .25rem; }
+  .c-item { color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
+  .c-num { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--fg-dim); white-space: nowrap; }
+  .c-sub { font-size: 12px; color: var(--fg-dim); margin-top: .6rem; letter-spacing: .05em; }
+  .c-sub b { color: var(--moon); font-weight: 500; }
+  .c-row .c-num.ball { color: var(--moon); }
+
+  /* ── Moves log ────────────────────────── */
+  .moves { display: grid; gap: .35rem; }
+  .move {
+    display: flex; flex-wrap: wrap; gap: .1rem 1rem; align-items: baseline;
+    background: var(--bg-raise); border: 1px solid var(--line-soft);
+    padding: .5rem .9rem; font-size: 13.5px;
+  }
+  .mv-ts { color: var(--fg-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mv-chest { color: var(--fg-dim); white-space: nowrap; }
+  .mv-player { color: var(--moon); font-weight: 500; }
+  .mv-item { color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
+  .mv-delta { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mv-delta.in { color: var(--ok); }
+  .mv-delta.out { color: var(--accent); }
+
+  .foot-note { color: var(--fg-dim); font-size: 13px; }
+  code { background: var(--bg-inset); padding: .1rem .4rem; border-radius: 3px; font-size: .9em; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MineAllSMP — Shared Ender Chest</p>
+    <h1>共有チェストログ</h1>
+    <p class="sub">シェアエンダーチェスト 10 箱の中身・出し入れ履歴・モブ捕獲ボール統計 —— ChestWeb mod がサーバー上で記録 · <a href="progress.html">進行状況ボード</a></p>
+    <p class="banner" id="sample-banner">サンプルデータ —— ChestWeb mod のデータがまだ届いていません</p>
+    <p class="err" id="load-err">data/chestweb.json を読み込めませんでした —— ChestWeb mod が <code>world/chestweb.json</code> を書き出し、コレクターが転送するまでこのページは空です。</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>チェストの中身 <span>10 箱の現在の在庫</span></h2>
+    <div class="chests" id="chests"></div>
+  </section>
+
+  <section>
+    <h2>出し入れ履歴 <span>最近 50 件</span></h2>
+    <div class="moves" id="moves"></div>
+  </section>
+
+  <section>
+    <h2>データ更新 <span>更新情報</span></h2>
+    <p class="foot-note" id="updated">—</p>
+    <p class="foot-note">ChestWeb mod（サーバー側）が 30 秒ごと・サーバー停止時に <code>world/chestweb.json</code> を書き出し、コレクターがこのページのデータを転送しています。履歴は最大 300 件まで保存されます。</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var ITEMS = {
+    "minecraft:iron_ingot": "鉄インゴット", "minecraft:gold_ingot": "金インゴット",
+    "minecraft:copper_ingot": "銅インゴット", "minecraft:coal": "石炭",
+    "minecraft:paper": "紙", "minecraft:wool": "羊毛", "minecraft:string": "糸",
+    "minecraft:amethyst_shard": "アメジストの欠片", "minecraft:tinted_glass": "着色ガラス",
+    "minecraft:iron_block": "鉄ブロック", "minecraft:redstone": "レッドストーン",
+    "create:iron_sheet": "鉄プレート", "create:brass_ingot": "真鍮インゴット",
+    "create:precision_mechanism": "精密メカニズム", "create:super_glue": "スーパーグルー",
+    "create:shaft": "軸", "create:cogwheel": "歯車", "create:fluid_tank": "流体タンク",
+    "northstar:telescope": "望遠鏡", "northstar:star_map": "星図",
+    "northstar:jet_engine": "ジェットエンジン", "northstar:rocket_station": "ロケット局",
+    "northstar:rocket_controls": "制御盤", "mobcatcher:net": "捕獲ネット"
+  };
+  var MOBS = {
+    "minecraft:pig": "豚", "minecraft:cow": "牛", "minecraft:sheep": "羊",
+    "minecraft:chicken": "鶏", "minecraft:rabbit": "ウサギ", "minecraft:horse": "ウマ",
+    "minecraft:donkey": "ロバ", "minecraft:llama": "ラマ", "minecraft:wolf": "オオカミ",
+    "minecraft:cat": "ネコ", "minecraft:fox": "キツネ", "minecraft:bee": "ミツバチ",
+    "minecraft:axolotl": "ウーパールーパー", "minecraft:goat": "ヤギ", "minecraft:frog": "カエル",
+    "minecraft:allay": "アレイ", "minecraft:panda": "パンダ", "minecraft:turtle": "カメ",
+    "minecraft:villager": "村人", "minecraft:zombie": "ゾンビ", "minecraft:skeleton": "スケルトン",
+    "minecraft:creeper": "クリーパー", "minecraft:spider": "クモ", "minecraft:enderman": "エンダーマン",
+    "minecraft:slime": "スライム", "minecraft:blaze": "ブレイズ",
+    "minecraft:wither_skeleton": "ウィザースケルトン", "minecraft:piglin": "ピグリン",
+    "minecraft:guardian": "ガーディアン", "minecraft:squid": "イカ",
+    "minecraft:glow_squid": "ヒカリイカ", "minecraft:dolphin": "イルカ",
+    "minecraft:parrot": "オウム", "minecraft:mooshroom": "ムーシュルーム",
+    "minecraft:strider": "ストライダー", "minecraft:iron_golem": "アイアンゴーレム"
+  };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function itemName(id) { return ITEMS[id] || id; }
+  function mobName(id) { return MOBS[id] || id; }
+  function total(ch) {
+    var n = 0, k;
+    for (k in (ch.items || {})) n += ch.items[k];
+    for (k in (ch.balls || {})) n += ch.balls[k];
+    return n;
+  }
+
+  function renderChests(chests) {
+    var box = document.getElementById("chests");
+    chests.forEach(function (ch) {
+      var items = ch.items || {}, balls = ch.balls || {};
+      var nItems = Object.keys(items).length, nBalls = Object.keys(balls).length;
+      var card = el("div", "chest" + (nItems + nBalls === 0 ? " empty" : ""));
+      var head = el("div", "c-head");
+      head.appendChild(el("span", "c-name", "チェスト " + ch.id));
+      head.appendChild(el("span", "c-count", total(ch) === 0 ? "空" : total(ch) + " 個"));
+      card.appendChild(head);
+      Object.keys(items).sort(function (a, b) { return items[b] - items[a]; }).forEach(function (k) {
+        var row = el("div", "c-row");
+        row.appendChild(el("span", "c-item", itemName(k)));
+        row.appendChild(el("span", "c-num", "×" + items[k]));
+        card.appendChild(row);
+      });
+      if (nBalls > 0) {
+        var sub = el("div", "c-sub");
+        sub.appendChild(el("b", null, "捕獲ボール"));
+        card.appendChild(sub);
+        Object.keys(balls).sort(function (a, b) { return balls[b] - balls[a]; }).forEach(function (k) {
+          var row = el("div", "c-row");
+          row.appendChild(el("span", "c-item", mobName(k)));
+          var num = el("span", "c-num ball", "×" + balls[k]);
+          row.appendChild(num);
+          card.appendChild(row);
+        });
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function renderMoves(moves) {
+    var box = document.getElementById("moves");
+    moves.slice(0, 50).forEach(function (m) {
+      var row = el("div", "move");
+      row.appendChild(el("span", "mv-ts", m.ts));
+      row.appendChild(el("span", "mv-chest", "箱" + m.chest));
+      row.appendChild(el("span", "mv-player", m.player));
+      row.appendChild(el("span", "mv-item", itemName(m.item)));
+      var d = el("span", "mv-delta " + (m.delta > 0 ? "in" : "out"),
+        (m.delta > 0 ? "+" : "") + m.delta + (m.delta > 0 ? " 入" : " 出"));
+      row.appendChild(d);
+      box.appendChild(row);
+    });
+    if (!moves.length) {
+      box.appendChild(el("p", "foot-note", "まだ記録がありません。"));
+    }
+  }
+
+  fetch("data/chestweb.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      if (data.sample) document.getElementById("sample-banner").className = "banner show";
+      document.getElementById("updated").textContent = "最終更新：" + (data.updated || "—");
+      renderChests(data.chests || []);
+      renderMoves(data.moves || []);
+    })
+    .catch(function () {
+      document.getElementById("load-err").className = "err show";
+    });
+})();
+</script>
+</body>
+</html>
