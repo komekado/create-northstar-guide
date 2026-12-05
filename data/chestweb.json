@@ -1,24 +1,29 @@
 {
-  "updated": "2026-12-04 16:28:49",
+  "updated": "2026-12-05T19:30:16.569488697Z",
   "chests": [
     {
       "id": 1,
-      "items": {
-        "minecraft:apple": 3
-      },
-      "balls": {
-        "minecraft:pig": 2
-      }
+      "name": "家畜・海洋や水辺の動物",
+      "group": "mob",
+      "available": true,
+      "items": {},
+      "balls": {}
     },
     {
       "id": 2,
+      "name": "陸上・空中・異世界の動物",
+      "group": "mob",
+      "available": true,
       "items": {},
       "balls": {
-        "alexsmobs:elephant": 1
+        "alexsmobs:gorilla": 1
       }
     },
     {
       "id": 3,
+      "name": "農業・料理系の料理",
+      "group": "food",
+      "available": true,
       "items": {
         "minecraft:apple": 5
       },
@@ -26,39 +31,113 @@
     },
     {
       "id": 4,
+      "name": "フライパン料理・串焼き・飲料",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 5,
+      "name": "ジュース・コーヒー・お正月料理",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 6,
+      "name": "お正月・クリスマス・お祝い料理",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 7,
+      "name": "バイオーム食材・動物由来の食材と料理",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 8,
+      "name": "動物由来の料理・デザート",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 9,
+      "name": "動物由来の料理・魚介料理",
+      "group": "food",
+      "available": true,
       "items": {},
       "balls": {}
     },
     {
       "id": 10,
+      "name": "動物由来の料理・特殊な食材",
+      "group": "food",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 11,
+      "name": "原材料・鉱石",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 12,
+      "name": "Create機械・加工部品",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 13,
+      "name": "金属・化学素材",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 14,
+      "name": "電子回路・天体観測",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 15,
+      "name": "酸素・燃料・宇宙服",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 16,
+      "name": "ロケット・月面基地",
+      "group": "space",
+      "available": true,
       "items": {},
       "balls": {}
     }
   ],
-  "moves": []
+  "moves": [],
+  "history_kind": "net_inventory_change",
+  "history_limit": 300,
+  "moves_order": "newest_first",
+  "mika_compatible": true,
+  "actor_tracking": true
 }
