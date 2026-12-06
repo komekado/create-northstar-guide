@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T08:58:16.569146072Z",
+  "updated": "2026-12-06T17:46:46.172158244Z",
   "chests": [
     {
       "id": 1,
@@ -15,18 +15,14 @@
       "group": "mob",
       "available": true,
       "items": {},
-      "balls": {
-        "alexsmobs:gorilla": 1
-      }
+      "balls": {}
     },
     {
       "id": 3,
       "name": "農業・料理系の料理",
       "group": "food",
       "available": true,
-      "items": {
-        "minecraft:apple": 5
-      },
+      "items": {},
       "balls": {}
     },
     {
