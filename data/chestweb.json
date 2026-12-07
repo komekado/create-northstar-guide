@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T04:40:12.742079414Z",
+  "updated": "2026-12-07T15:57:27.537932598Z",
   "chests": [
     {
       "id": 1,
@@ -83,7 +83,7 @@
     },
     {
       "id": 11,
-      "name": "原材料・鉱石",
+      "name": "月への出発準備",
       "group": "space",
       "available": true,
       "items": {},
@@ -91,7 +91,7 @@
     },
     {
       "id": 12,
-      "name": "Create機械・加工部品",
+      "name": "地球・初期設備",
       "group": "space",
       "available": true,
       "items": {},
@@ -99,7 +99,7 @@
     },
     {
       "id": 13,
-      "name": "金属・化学素材",
+      "name": "一等級ロケット",
       "group": "space",
       "available": true,
       "items": {},
@@ -107,7 +107,7 @@
     },
     {
       "id": 14,
-      "name": "電子回路・天体観測",
+      "name": "二等級ロケット",
       "group": "space",
       "available": true,
       "items": {},
@@ -115,7 +115,7 @@
     },
     {
       "id": 15,
-      "name": "酸素・燃料・宇宙服",
+      "name": "三等級ロケット",
       "group": "space",
       "available": true,
       "items": {},
@@ -123,7 +123,71 @@
     },
     {
       "id": 16,
-      "name": "ロケット・月面基地",
+      "name": "四等級ロケット",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 17,
+      "name": "宇宙服・酸素補給",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 18,
+      "name": "打ち上げ・帰還準備",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 19,
+      "name": "月面基地",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 20,
+      "name": "耐熱宇宙服",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 21,
+      "name": "極低温燃料・蓄電",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 22,
+      "name": "ジェットスーツ",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 23,
+      "name": "探査車・観測装備",
+      "group": "space",
+      "available": true,
+      "items": {},
+      "balls": {}
+    },
+    {
+      "id": 24,
+      "name": "軌道ステーション",
       "group": "space",
       "available": true,
       "items": {},

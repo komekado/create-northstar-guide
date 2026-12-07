@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-07T12:40 (UTC+8)",
+  "updated": "2026-12-08T00:22 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -46,6 +46,23 @@
         "brass_ingot": 0,
         "precision_mechanism": 0,
         "coal": 0,
+        "paper": 0,
+        "super_glue": 0
+      }
+    },
+    {
+      "name": "laughma9er",
+      "materials": {
+        "iron_sheet": 0,
+        "iron_ingot": 0,
+        "wool": 0,
+        "amethyst": 0,
+        "tinted_glass": 0,
+        "copper_ingot": 0,
+        "gold_ingot": 0,
+        "brass_ingot": 0,
+        "precision_mechanism": 0,
+        "coal": 124,
         "paper": 0,
         "super_glue": 0
       }
