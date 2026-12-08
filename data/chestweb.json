@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T05:20:06.025978822Z",
+  "updated": "2026-12-08T16:29:50.622590955Z",
   "chests": [
     {
       "id": 1,
@@ -21,7 +21,7 @@
       "id": 3,
       "name": "農業・料理系の料理",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -29,7 +29,7 @@
       "id": 4,
       "name": "フライパン料理・串焼き・飲料",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -37,7 +37,7 @@
       "id": 5,
       "name": "ジュース・コーヒー・お正月料理",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -45,7 +45,7 @@
       "id": 6,
       "name": "お正月・クリスマス・お祝い料理",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -53,7 +53,7 @@
       "id": 7,
       "name": "バイオーム食材・動物由来の食材と料理",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -61,7 +61,7 @@
       "id": 8,
       "name": "動物由来の料理・デザート",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -69,7 +69,7 @@
       "id": 9,
       "name": "動物由来の料理・魚介料理",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -77,7 +77,7 @@
       "id": 10,
       "name": "動物由来の料理・特殊な食材",
       "group": "food",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
@@ -85,7 +85,7 @@
       "id": 11,
       "name": "月への出発準備",
       "group": "space",
-      "available": true,
+      "available": false,
       "items": {},
       "balls": {}
     },
