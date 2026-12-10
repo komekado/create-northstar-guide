@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T15:25:27.002777993Z",
+  "updated": "2026-12-10T00:57:45.883611417Z",
   "chests": [
     {
       "id": 1,
@@ -15,7 +15,11 @@
       "group": "mob",
       "available": true,
       "items": {},
-      "balls": {}
+      "balls": {
+        "alexsmobs:bald_eagle": 1,
+        "alexsmobs:elephant": 1,
+        "alexsmobs:snow_leopard": 1
+      }
     },
     {
       "id": 3,
@@ -194,7 +198,64 @@
       "balls": {}
     }
   ],
-  "moves": [],
+  "moves": [
+    {
+      "ts": "2026-12-09T23:11:53.131681313Z",
+      "chest": 2,
+      "item": "mobcatcher:net[alexsmobs:snow_leopard]",
+      "delta": 1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:48:27.736370065Z",
+      "chest": 2,
+      "item": "mobcatcher:net[alexsmobs:bald_eagle]",
+      "delta": 1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:46:34.272667831Z",
+      "chest": 2,
+      "item": "mobcatcher:net[alexsmobs:elephant]",
+      "delta": 1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:46:28.384255399Z",
+      "chest": 1,
+      "item": "mobcatcher:net[alexsmobs:elephant]",
+      "delta": -1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:45:21.883307940Z",
+      "chest": 1,
+      "item": "mobcatcher:net[alexsmobs:elephant]",
+      "delta": 1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:24:02.931430Z",
+      "chest": 1,
+      "item": "minecraft:bell",
+      "delta": -1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    },
+    {
+      "ts": "2026-12-09T16:23:00.119988164Z",
+      "chest": 1,
+      "item": "minecraft:bell",
+      "delta": 1,
+      "player": "izanami_sub",
+      "source": "tracked_click"
+    }
+  ],
   "history_kind": "net_inventory_change",
   "history_limit": 300,
   "moves_order": "newest_first",
