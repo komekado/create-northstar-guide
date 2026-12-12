@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-11T19:35 (UTC+8)",
+  "updated": "2026-12-12T12:31 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -45,7 +45,7 @@
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 0,
+        "coal": 1,
         "paper": 0,
         "super_glue": 0
       }
@@ -58,11 +58,28 @@
         "wool": 0,
         "amethyst": 0,
         "tinted_glass": 0,
+        "copper_ingot": 1,
+        "gold_ingot": 0,
+        "brass_ingot": 0,
+        "precision_mechanism": 0,
+        "coal": 297,
+        "paper": 0,
+        "super_glue": 0
+      }
+    },
+    {
+      "name": "ruru_coro",
+      "materials": {
+        "iron_sheet": 0,
+        "iron_ingot": 0,
+        "wool": 0,
+        "amethyst": 0,
+        "tinted_glass": 0,
         "copper_ingot": 0,
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 124,
+        "coal": 0,
         "paper": 0,
         "super_glue": 0
       }
@@ -80,6 +97,23 @@
         "brass_ingot": 0,
         "precision_mechanism": 0,
         "coal": 54,
+        "paper": 0,
+        "super_glue": 0
+      }
+    },
+    {
+      "name": "wagiri_oran9ette",
+      "materials": {
+        "iron_sheet": 0,
+        "iron_ingot": 0,
+        "wool": 1,
+        "amethyst": 0,
+        "tinted_glass": 0,
+        "copper_ingot": 1,
+        "gold_ingot": 0,
+        "brass_ingot": 0,
+        "precision_mechanism": 0,
+        "coal": 177,
         "paper": 0,
         "super_glue": 0
       }
