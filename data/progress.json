@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-12T12:31 (UTC+8)",
+  "updated": "2026-12-13T04:05 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -56,13 +56,13 @@
         "iron_sheet": 0,
         "iron_ingot": 0,
         "wool": 0,
-        "amethyst": 0,
+        "amethyst": 12,
         "tinted_glass": 0,
         "copper_ingot": 1,
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 297,
+        "coal": 1145,
         "paper": 0,
         "super_glue": 0
       }
