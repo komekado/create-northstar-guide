@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-14T08:08 (UTC+8)",
+  "updated": "2026-12-14T21:59 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -96,7 +96,7 @@
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 54,
+        "coal": 160,
         "paper": 0,
         "super_glue": 0
       }
@@ -105,7 +105,7 @@
       "name": "wagiri_oran9ette",
       "materials": {
         "iron_sheet": 0,
-        "iron_ingot": 0,
+        "iron_ingot": 9,
         "wool": 1,
         "amethyst": 0,
         "tinted_glass": 0,
@@ -113,7 +113,7 @@
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 177,
+        "coal": 185,
         "paper": 0,
         "super_glue": 0
       }
