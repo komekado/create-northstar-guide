@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-17T00:07 (UTC+8)",
+  "updated": "2026-12-17T07:02 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -35,6 +35,23 @@
   "players": [
     {
       "name": "izanami_sub",
+      "materials": {
+        "iron_sheet": 0,
+        "iron_ingot": 0,
+        "wool": 0,
+        "amethyst": 0,
+        "tinted_glass": 0,
+        "copper_ingot": 0,
+        "gold_ingot": 0,
+        "brass_ingot": 0,
+        "precision_mechanism": 0,
+        "coal": 0,
+        "paper": 0,
+        "super_glue": 0
+      }
+    },
+    {
+      "name": "Lily00_",
       "materials": {
         "iron_sheet": 0,
         "iron_ingot": 0,
