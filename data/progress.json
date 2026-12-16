@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-15T19:21 (UTC+8)",
+  "updated": "2026-12-16T13:10 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -34,86 +34,18 @@
   },
   "players": [
     {
-      "name": "izanami_sub",
-      "materials": {
-        "iron_sheet": 0,
-        "iron_ingot": 0,
-        "wool": 0,
-        "amethyst": 0,
-        "tinted_glass": 0,
-        "copper_ingot": 0,
-        "gold_ingot": 0,
-        "brass_ingot": 0,
-        "precision_mechanism": 0,
-        "coal": 1,
-        "paper": 0,
-        "super_glue": 0
-      }
-    },
-    {
-      "name": "laughma9er",
-      "materials": {
-        "iron_sheet": 0,
-        "iron_ingot": 0,
-        "wool": 0,
-        "amethyst": 12,
-        "tinted_glass": 0,
-        "copper_ingot": 1,
-        "gold_ingot": 0,
-        "brass_ingot": 0,
-        "precision_mechanism": 0,
-        "coal": 1147,
-        "paper": 0,
-        "super_glue": 0
-      }
-    },
-    {
-      "name": "ruru_coro",
-      "materials": {
-        "iron_sheet": 0,
-        "iron_ingot": 0,
-        "wool": 0,
-        "amethyst": 0,
-        "tinted_glass": 0,
-        "copper_ingot": 0,
-        "gold_ingot": 0,
-        "brass_ingot": 0,
-        "precision_mechanism": 0,
-        "coal": 0,
-        "paper": 0,
-        "super_glue": 0
-      }
-    },
-    {
-      "name": "shimichoco3559",
-      "materials": {
-        "iron_sheet": 0,
-        "iron_ingot": 158,
-        "wool": 0,
-        "amethyst": 0,
-        "tinted_glass": 0,
-        "copper_ingot": 0,
-        "gold_ingot": 0,
-        "brass_ingot": 0,
-        "precision_mechanism": 0,
-        "coal": 160,
-        "paper": 0,
-        "super_glue": 0
-      }
-    },
-    {
       "name": "wagiri_oran9ette",
       "materials": {
         "iron_sheet": 0,
-        "iron_ingot": 9,
-        "wool": 1,
+        "iron_ingot": 0,
+        "wool": 0,
         "amethyst": 0,
         "tinted_glass": 0,
-        "copper_ingot": 1,
+        "copper_ingot": 0,
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 250,
+        "coal": 56,
         "paper": 0,
         "super_glue": 0
       }
