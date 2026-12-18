@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated": "2026-12-18T07:58 (UTC+8)",
+  "updated": "2026-12-18T13:00 (UTC+8)",
   "server": "MineAllSMP",
   "stages": {
     "telescope": {
@@ -79,7 +79,7 @@
         "gold_ingot": 0,
         "brass_ingot": 0,
         "precision_mechanism": 0,
-        "coal": 78,
+        "coal": 79,
         "paper": 0,
         "super_glue": 0
       }
